@@ -1,0 +1,131 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">房间名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fangjianmingcheng==true}}"  placeholder="房间名称" model:value="{{fangjianmingcheng}}" />
+    </view>
+
+<view class="item-box">
+    <view class="item-label" >酒店类型</view>
+    <picker   class="down-item-picker"     bindchange="jiudianleixingChange" value="{{jiudianleixingIndex}}"  range="{{jiudianleixingList}}">
+                <view class="down-item-picker-text">
+                    {{jiudianleixingIndex||jiudianleixingIndex==0?jiudianleixingList[jiudianleixingIndex]:"请选择酒店类型"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box">
+    <view class="item-label" >房间类型</view>
+    <picker   class="down-item-picker"     bindchange="fangjianleixingChange" value="{{fangjianleixingIndex}}"  range="{{fangjianleixingList}}">
+                <view class="down-item-picker-text">
+                    {{fangjianleixingIndex||fangjianleixingIndex==0?fangjianleixingList[fangjianleixingIndex]:"请选择房间类型"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box"    bindtap="uploadfangjiantupian">
+    <view   class="item-label">房间图片</view>
+    <image  src="{{fangjiantupianPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+    <view class="item-box">
+        <view class="item-label">房间地址</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fangjiandizhi==true}}"  placeholder="房间地址" model:value="{{fangjiandizhi}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">一晚价格</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yiwanjiage==true}}"  placeholder="一晚价格" model:value="{{yiwanjiage}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">服务电话</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fuwudianhua==true}}"  placeholder="服务电话" model:value="{{fuwudianhua}}" />
+    </view>
+
+    <com-edit></com-edit>
+    <view class="item-box">
+        <view class="item-label">收藏数量</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.storeupnum==true}}"  placeholder="收藏数量" model:value="{{storeupnum}}" />
+    </view>
+
+<view class="item-box">
+    <view class="item-label" >房间状态</view>
+    <picker   class="down-item-picker"     bindchange="fangjianzhuangtaiChange" value="{{fangjianzhuangtaiIndex}}"  range="{{fangjianzhuangtaiList}}">
+                <view class="down-item-picker-text">
+                    {{fangjianzhuangtaiIndex||fangjianzhuangtaiIndex==0?fangjianzhuangtaiList[fangjianzhuangtaiIndex]:"请选择房间状态"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">商家账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shangjiazhanghao==true}}"  placeholder="商家账号" model:value="{{shangjiazhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">商家名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shangjiamingcheng==true}}"  placeholder="商家名称" model:value="{{shangjiamingcheng}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

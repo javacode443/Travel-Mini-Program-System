@@ -1,0 +1,133 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">景点名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jingdianmingcheng==true}}"  placeholder="景点名称" model:value="{{jingdianmingcheng}}" />
+    </view>
+
+<view class="item-box"    bindtap="uploadjingdiantupian">
+    <view   class="item-label">景点图片</view>
+    <image  src="{{jingdiantupianPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+    <view class="item-box">
+        <view class="item-label">门票价格</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.menpiaojiage==true}}"  placeholder="门票价格" model:value="{{menpiaojiage}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">数量</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shuliang==true}}"  placeholder="数量" model:value="{{shuliang}}" />
+    </view>
+
+<view class="item-box">
+    <view class="item-label" >景点类型</view>
+    <picker   class="down-item-picker"     bindchange="jingdianleixingChange" value="{{jingdianleixingIndex}}"  range="{{jingdianleixingList}}">
+                <view class="down-item-picker-text">
+                    {{jingdianleixingIndex||jingdianleixingIndex==0?jingdianleixingList[jingdianleixingIndex]:"请选择景点类型"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">开放时间</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.kaifangshijian==true}}"  placeholder="开放时间" model:value="{{kaifangshijian}}" />
+    </view>
+
+    <com-edit></com-edit>
+    <view class="item-box">
+        <view class="item-label">景点地址</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jingdiandizhi==true}}"  placeholder="景点地址" model:value="{{jingdiandizhi}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">收藏数量</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.storeupnum==true}}"  placeholder="收藏数量" model:value="{{storeupnum}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">商家账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shangjiazhanghao==true}}"  placeholder="商家账号" model:value="{{shangjiazhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">商家名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shangjiamingcheng==true}}"  placeholder="商家名称" model:value="{{shangjiamingcheng}}" />
+    </view>
+
+<view class="item-box"  >
+    <view class="item-label">路线推荐</view>
+
+    <textarea model:value="{{luxiantuijian}}" placeholder="路线推荐"     data-info="{{luxiantuijian}}" maxlength="300" id="luxiantuijian"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

@@ -1,0 +1,140 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">订单编号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.dingdanbianhao==true}}"  placeholder="订单编号" model:value="{{dingdanbianhao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">景点名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jingdianmingcheng==true}}"  placeholder="景点名称" model:value="{{jingdianmingcheng}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">门票价格</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.menpiaojiage==true}}"  placeholder="门票价格" model:value="{{menpiaojiage}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">数量</view>
+        <input  class="item-input"
+
+    bindinput="dingdanjine"
+
+
+
+
+
+                type="text"  disabled="{{ro.shuliang==true}}"  placeholder="数量" model:value="{{shuliang}}" />
+    </view>
+
+    <view  class="item-box">
+        <view  class="item-label">订单金额</view>
+        <view  class="item-text">
+            {{dingdanjine}}
+        </view>
+    </view>
+    <view class="item-box"  >
+        <view class="item-label">购买时间</view>
+        <view class="down-item-picker"  bindtap="ongoumaishijianTap">
+            <view class="down-item-picker-text">         {{goumaishijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showgoumaishijian}}" bind:dateHandler="goumaishijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">用户账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yonghuzhanghao==true}}"  placeholder="用户账号" model:value="{{yonghuzhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">用户姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yonghuxingming==true}}"  placeholder="用户姓名" model:value="{{yonghuxingming}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">手机号码</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shoujihaoma==true}}"  placeholder="手机号码" model:value="{{shoujihaoma}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">商家账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shangjiazhanghao==true}}"  placeholder="商家账号" model:value="{{shangjiazhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">商家名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shangjiamingcheng==true}}"  placeholder="商家名称" model:value="{{shangjiamingcheng}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

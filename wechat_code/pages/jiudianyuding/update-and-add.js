@@ -1,0 +1,744 @@
+// pages/edit/edit.js
+const {
+detail,
+option,
+update,
+add,
+list,
+    follow,
+    faceMatch,
+    session,
+    rubbish,
+    baiduIdentify
+} = require("../../api/index.js")
+
+const des = require('../../utils/des.js')
+const utils = require("../../utils/index.js")
+
+Page({
+
+/**
+* 页面的初始数据
+*/
+data: {
+    baseURL:'',
+    sessionReadArr:[],
+
+detailList: null,
+id: "",
+cross:"",
+ruleForm:{},
+userid:getApp().globalData.userInfo.id,
+userInfo:getApp().globalData.userInfo,
+ro:{
+},
+
+    fangjianmingcheng:"",
+    fangjianleixing:"",
+    jiudianleixing:"",
+    fangjiandizhi:"",
+    yiwanjiage:"",
+    yudingtianshu:"",
+    fuwudianhua:"",
+    yudingshijian:"请选择时间",
+showyudingshijian:false,
+    yonghuzhanghao:"",
+    yonghuxingming:"",
+sfsh: '待审核',
+    shangjiazhanghao:"",
+    shangjiamingcheng:"",
+},
+
+    // 监听 yiwanjiage 字段的变化
+    watch: {
+
+    },
+/**
+* 生命周期函数--监听页面加载
+*/
+async onLoad(options) {
+    if(!this.data.userid){
+        let nowTable = wx.getStorageSync("nowTable");
+        const res = await session(nowTable)
+        getApp().globalData.userInfo=res.data
+    }
+    let baseURL =wx.getStorageSync('baseURL') + '/'
+const id = getApp().globalData.detailId
+    this.setData({
+        refid:id,
+        baseURL
+    })
+//人脸识别
+
+
+let  ro=this.data.ro
+if(options?.cross){
+var obj = wx.getStorageSync('crossObj');
+for (var o in obj){
+if(o=='fangjianmingcheng'){
+this.setData({
+  'ruleForm.fangjianmingcheng' : obj[o],
+})
+ro.fangjianmingcheng = true;
+continue;
+}
+if(o=='fangjianleixing'){
+this.setData({
+  'ruleForm.fangjianleixing' : obj[o],
+})
+ro.fangjianleixing = true;
+continue;
+}
+if(o=='jiudianleixing'){
+this.setData({
+  'ruleForm.jiudianleixing' : obj[o],
+})
+ro.jiudianleixing = true;
+continue;
+}
+if(o=='fangjiandizhi'){
+this.setData({
+  'ruleForm.fangjiandizhi' : obj[o],
+})
+ro.fangjiandizhi = true;
+continue;
+}
+if(o=='yiwanjiage'){
+this.setData({
+  'ruleForm.yiwanjiage' : obj[o],
+})
+ro.yiwanjiage = true;
+continue;
+}
+if(o=='yudingtianshu'){
+this.setData({
+  'ruleForm.yudingtianshu' : obj[o],
+})
+ro.yudingtianshu = true;
+continue;
+}
+if(o=='zongjia'){
+this.setData({
+  'ruleForm.zongjia' : obj[o],
+})
+ro.zongjia = true;
+continue;
+}
+if(o=='fuwudianhua'){
+this.setData({
+  'ruleForm.fuwudianhua' : obj[o],
+})
+ro.fuwudianhua = true;
+continue;
+}
+if(o=='yudingshijian'){
+this.setData({
+  'ruleForm.yudingshijian' : obj[o],
+})
+ro.yudingshijian = true;
+continue;
+}
+if(o=='yonghuzhanghao'){
+this.setData({
+  'ruleForm.yonghuzhanghao' : obj[o],
+})
+ro.yonghuzhanghao = true;
+continue;
+}
+if(o=='yonghuxingming'){
+this.setData({
+  'ruleForm.yonghuxingming' : obj[o],
+})
+ro.yonghuxingming = true;
+continue;
+}
+if(o=='shangjiazhanghao'){
+this.setData({
+  'ruleForm.shangjiazhanghao' : obj[o],
+})
+ro.shangjiazhanghao = true;
+continue;
+}
+if(o=='shangjiamingcheng'){
+this.setData({
+  'ruleForm.shangjiamingcheng' : obj[o],
+})
+ro.shangjiamingcheng = true;
+continue;
+}
+}
+  let  statusColumnName=wx.getStorageSync('statusColumnName');
+    statusColumnName=statusColumnName.replace('[',"").replace(']',"");
+    this.setData({
+        ro,
+        cross:options?.cross,
+        statusColumnName
+    })
+}
+
+if(id){
+// 如果上一级页面传递了id，获取改id数据信息
+const   data=getApp().globalData.detailList
+
+
+const url = wx.getStorageSync("baseURL") + "/"
+const detailList = data
+this.setData({
+detailList,
+     fangjianmingcheng: data.fangjianmingcheng,
+     fangjianleixing: data.fangjianleixing,
+     jiudianleixing: data.jiudianleixing,
+     fangjiandizhi: data.fangjiandizhi,
+     yiwanjiage: data.yiwanjiage,
+     yudingtianshu: data.yudingtianshu,
+     zongjia: data.zongjia,
+     fuwudianhua: data.fuwudianhua,
+        yudingshijian:utils.getCurrentDate("yMDhms"),
+     yonghuzhanghao: data.yonghuzhanghao,
+     yonghuxingming: data.yonghuxingming,
+        ispay: '未支付',
+
+        sfsh: '待审核',
+
+     shhf: data.shhf,
+     shangjiazhanghao: data.shangjiazhanghao,
+     shangjiamingcheng: data.shangjiamingcheng,
+
+});
+//ss读取
+let c = this.data
+this.setData({
+zongjia: c.yiwanjiage*c.yudingtianshu?.toFixed(2),
+});
+this.zongjia()
+
+}else {
+    this.setData({
+    })
+}
+
+
+
+// ss读取
+let sessionReadArr=[]
+    let yonghuzhanghao= getApp().globalData.userInfo.yonghuzhanghao
+    ro.yonghuzhanghao=true
+    this.setData({
+            yonghuzhanghao,
+    })
+    sessionReadArr.push('yonghuzhanghao')
+    let yonghuxingming= getApp().globalData.userInfo.yonghuxingming
+    ro.yonghuxingming=true
+    this.setData({
+            yonghuxingming,
+    })
+    sessionReadArr.push('yonghuxingming')
+
+this.setData({
+cross:options?.cross,
+ro,
+id,
+ sessionReadArr
+
+})
+
+
+
+
+},
+
+getUUID () {
+return new Date().getTime();
+},
+onUnload: function () {
+console.log('页面被卸载，执行销毁操作');
+},
+onShow() {
+
+
+
+
+
+
+
+
+
+this.setData({
+        yudingshijian:utils.getCurrentDate("yMDhms")
+})
+
+
+
+
+
+
+
+
+this.zongjia()
+},
+
+
+
+zongjia() {
+        //`c.yiwanjiage*c.yudingtianshu`.split('c.')
+let c = this.data
+let a = c.yiwanjiage*c.yudingtianshu
+this.setData({
+        zongjia : a.toFixed(2)
+})
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+onyudingshijianTap(){
+this.setData({
+    showyudingshijian: true,
+})
+},
+yudingshijianTap(e) {
+this.setData({
+    yudingshijian: e.detail.data
+})
+
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+shhfInput(e) {
+this.setData({
+        shhf: e.detail.value // 每次输入变化时更新文本框的值
+});
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+async submit() {
+    let that = this
+    var query = wx.createSelectorQuery();
+
+
+
+
+
+
+
+
+
+if(this.data.yudingshijian=="请选择预定时间"){
+this.setData({
+        yudingshijian:""
+})
+
+}
+
+
+
+
+
+
+
+
+    const baseURL = wx.getStorageSync('baseURL') + "/"
+    const regex = new RegExp(baseURL, "g");
+const obj={
+    fangjianmingcheng: this.data. fangjianmingcheng,
+    fangjianleixing: this.data. fangjianleixing,
+    jiudianleixing: this.data. jiudianleixing,
+    fangjiandizhi: this.data. fangjiandizhi,
+    yiwanjiage: this.data. yiwanjiage,
+    yudingtianshu: this.data. yudingtianshu,
+    zongjia: this.data. zongjia,
+    fuwudianhua: this.data. fuwudianhua,
+    yudingshijian: this.data. yudingshijian,
+    yonghuzhanghao: this.data. yonghuzhanghao,
+    yonghuxingming: this.data. yonghuxingming,
+    ispay: this.data. ispay,
+    sfsh: this.data. sfsh,
+    shangjiazhanghao: this.data. shangjiazhanghao,
+    shangjiamingcheng: this.data. shangjiamingcheng,
+}
+const detailId= getApp().globalData.detailId
+const tableName= `jiudianyuding`
+
+//跨表计算判断
+    var obj2;
+    var  ruleForm=obj
+    obj2 = ruleForm
+    this.data.refid==""? ruleForm['refid']= getApp().globalData.detailId:""
+    ruleForm['userid']=getApp().globalData.userInfo.id
+    var userInfo=getApp().globalData.userInfo
+
+
+const sessionReadArr=this.data.sessionReadArr
+                            ruleForm['fangjianmingcheng']=this.data.fangjianmingcheng
+
+
+
+
+
+
+
+                            ruleForm['fangjianleixing']=this.data.fangjianleixing
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                            ruleForm['yiwanjiage']=this.data.yiwanjiage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    //更新跨表属性
+    var crossuserid;
+    var crossrefid;
+    var crossoptnum;
+
+    if(this.data.cross) {
+        wx.setStorageSync('crossCleanType', true);
+        var statusColumnName = wx.getStorageSync('statusColumnName');
+        if (statusColumnName != '') {
+                obj2 = wx.getStorageSync('crossObj');
+            if (!statusColumnName.startsWith("[")) {
+                for (var o in obj2) {
+                    if (o == statusColumnName) {
+                        obj2[o] = statusColumnValue;
+                    }
+
+                }
+                var table = wx.getStorageSync('crossTable');
+                 await update(table, obj2)
+            } else {
+
+                crossuserid =getApp().globalData.userInfo.id
+                crossrefid =  this.data.id
+                crossoptnum = wx.getStorageSync('statusColumnName');
+                crossoptnum = crossoptnum.replace(/\[/, "").replace(/\]/, "");
+                            }
+        }
+    }
+    this.data.cross ? (crossrefid = this.data.id, crossuserid = getApp().globalData.userInfo.id) : ""
+
+        if(crossrefid && crossuserid) {
+            ruleForm['crossuserid'] = getApp().globalData.userInfo.id
+            ruleForm['crossrefid'] =this.data.id
+
+            this.setData({
+                ruleForm
+            })
+            let params = {
+                page: 1,
+                limit: 10,
+                crossuserid: crossuserid,
+                crossrefid: crossrefid,
+            }
+                        const tips = wx.getStorageSync('tips')
+            let corssRes = await list(`jiudianyuding`, params)
+            crossoptnum = wx.getStorageSync('statusColumnName');
+            crossoptnum = crossoptnum.match(/\d+/g);
+            if (corssRes.data.total >= parseInt(crossoptnum)) {
+                wx.showToast({
+                    icon: "none",
+                    title: tips,
+                })
+                                wx.removeStorageSync('crossCleanType');
+                return ;
+            }
+            else {
+
+
+//跨表计算
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if (ruleForm.id) {
+await update(`jiudianyuding`, ruleForm)
+}
+else {
+await add(`jiudianyuding`, ruleForm)
+            }
+        }
+
+
+        }
+        else {
+
+
+//跨表计算
+if (ruleForm.id) {
+await update(`jiudianyuding`, ruleForm)
+}
+else {
+await add(`jiudianyuding`, ruleForm)
+            }
+        }
+getApp().globalData.editorContent=''
+wx.showToast({
+title: '提交成功',
+icon: "none"
+})
+
+            const preId = getApp().globalData.detailId
+            let res = await detail(table, preId)
+            getApp().globalData.detailList = res.data
+            wx.navigateBack({
+                delta: 1,
+                complete: () => {
+                    // 触发事件通知，传递需要更新的数据
+                    const pages = getCurrentPages();
+                    if (pages.length >= 1) {
+                        const prePage = pages[pages.length - 1];
+                        prePage.onLoad(); //
+                    }
+                }
+            })
+
+
+
+
+
+
+
+
+
+
+
+
+
+ },
+
+onHide() {
+
+},
+
+/**
+* 生命周期函数--监听页面卸载
+*/
+onUnload() {
+
+},
+
+
+/**
+* 页面相关事件处理函数--监听用户下拉动作
+*/
+onPullDownRefresh() {
+
+},
+
+/**
+* 页面上拉触底事件的处理函数
+*/
+onReachBottom() {
+
+},
+
+/**
+* 用户点击右上角分享
+*/
+onShareAppMessage() {
+
+}
+})

@@ -1,0 +1,164 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">房间名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fangjianmingcheng==true}}"  placeholder="房间名称" model:value="{{fangjianmingcheng}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">房间类型</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fangjianleixing==true}}"  placeholder="房间类型" model:value="{{fangjianleixing}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">酒店类型</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.jiudianleixing==true}}"  placeholder="酒店类型" model:value="{{jiudianleixing}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">房间地址</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fangjiandizhi==true}}"  placeholder="房间地址" model:value="{{fangjiandizhi}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">一晚价格</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yiwanjiage==true}}"  placeholder="一晚价格" model:value="{{yiwanjiage}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">预定天数</view>
+        <input  class="item-input"
+
+    bindinput="zongjia"
+
+
+
+
+
+                type="text"  disabled="{{ro.yudingtianshu==true}}"  placeholder="预定天数" model:value="{{yudingtianshu}}" />
+    </view>
+
+    <view  class="item-box">
+        <view  class="item-label">总价</view>
+        <view  class="item-text">
+            {{zongjia}}
+        </view>
+    </view>
+    <view class="item-box">
+        <view class="item-label">服务电话</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.fuwudianhua==true}}"  placeholder="服务电话" model:value="{{fuwudianhua}}" />
+    </view>
+
+    <view class="item-box"  >
+        <view class="item-label">预定时间</view>
+        <view class="down-item-picker"  bindtap="onyudingshijianTap">
+            <view class="down-item-picker-text">         {{yudingshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showyudingshijian}}" bind:dateHandler="yudingshijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">用户账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yonghuzhanghao==true}}"  placeholder="用户账号" model:value="{{yonghuzhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">用户姓名</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.yonghuxingming==true}}"  placeholder="用户姓名" model:value="{{yonghuxingming}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">商家账号</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shangjiazhanghao==true}}"  placeholder="商家账号" model:value="{{shangjiazhanghao}}" />
+    </view>
+
+    <view class="item-box">
+        <view class="item-label">商家名称</view>
+        <input  class="item-input"
+
+
+
+
+
+
+                type="text"  disabled="{{ro.shangjiamingcheng==true}}"  placeholder="商家名称" model:value="{{shangjiamingcheng}}" />
+    </view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>
